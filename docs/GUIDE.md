@@ -88,7 +88,7 @@ Use the date picker for other dates. Times follow the computer's local clock. Ke
 - Planner writes plain JSON to `lui-planner.json` in Electron's user data directory. Existing Jiwa profiles can continue to use their previous directory. Avoid storing secrets. Reminder text can appear on the lock screen.
 - The local Planner parser does not need an AI provider. Live sessions can share screen images and microphone audio with the provider, including anything visible in Planner. Provider charges may apply. Muting the microphone does not end screen sharing.
 - Optional analytics is off by default. See [analytics details](ANALYTICS.md).
-- Existing update and publication settings still point to the upstream Jiwa repository. A future upstream update can replace custom changes. This local build has not been published.
+- The competition copy points to Albido101/Lui for GitHub releases. Run a source checkout with the development commands below.
 
 ## Desktop tasks
 
