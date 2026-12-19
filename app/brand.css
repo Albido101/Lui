@@ -1,0 +1,55 @@
+:root {
+  --color-surface-top: #261e35;
+  --color-surface-bottom: #261e35;
+  --color-surface-solid: #261e35;
+  --color-accent: #7544ba;
+  --color-sky: #c29aff;
+  --color-ice: #d8beff;
+  --color-well: #181122;
+  --color-text-2: #dfdfe3;
+  --color-text-3: #bdbfc6;
+  --color-line: #ffffff22;
+  --surface: var(--color-surface-solid);
+}
+#bar {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+#go.mic {
+  background: var(--color-text);
+  color: var(--color-on-light);
+}
+#win {
+  background: var(--surface);
+}
+#sky,
+#scrim {
+  opacity: 0;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-surface-solid: #fff;
+    --color-surface-top: #fff;
+    --color-surface-bottom: #fff;
+    --color-text: #301e4a;
+    --color-text-2: #35363d;
+    --color-text-3: #595d69;
+    --color-well: #f1ebff;
+    --color-fill: #0000000c;
+    --color-fill-hover: #00000016;
+    --color-line: #00000020;
+    --color-on-light: #fff;
+    --color-primary: #301e4a;
+    --color-ok: #11795a;
+    --color-ice: #6935af;
+    --color-sky: #6534a2;
+    --color-stop: #b32b27;
+    --color-warn: #8d5400;
+    --color-outline: #777;
+  }
+  .btn.pri,
+  .btn.pri:hover {
+    background: #301e4a;
+    color: white;
+  }
+}

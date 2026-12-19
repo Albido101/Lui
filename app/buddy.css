@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  text-align: center;
+  font: 13px system-ui;
+  overflow: hidden;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+#open {
+  margin-top: 16px;
+}
+img {
+  width: 100px;
+  filter: drop-shadow(0 4px 5px #32197c55);
+  animation: float 4s ease-in-out infinite;
+}
+#close {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  z-index: 1;
+  background: #302248;
+  color: white;
+  font-size: 18px;
+  border-radius: 50%;
+  height: 23px;
+  width: 23px;
+}
+div {
+  margin: 5px auto;
+  padding: 4px;
+  width: 80px;
+  border-radius: 18px;
+  color: white;
+  background: #302248;
+  app-region: drag;
+  -webkit-app-region: drag;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  img {
+    animation: none;
+  }
+}

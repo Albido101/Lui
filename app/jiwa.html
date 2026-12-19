@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'"
+    />
+    <title>Lui</title>
+    <link rel="stylesheet" href="jiwa.css" />
+    <link rel="stylesheet" href="assistant.css" />
+  </head>
+  <body>
+    <aside>
+      <strong><img src="../assets/icon.png" alt="" />Lui</strong>
+      <nav>
+        <button data-tab="home" class="selected">
+          <i data-icon="home"></i>Home</button
+        ><button data-tab="today"><i data-icon="clock"></i>My day</button
+        ><button data-tab="planner">
+          <i data-icon="plan"></i>Planner<span
+            id="dueDot"
+            hidden
+            aria-label="Reminders due"
+            >●</span
+          ></button
+        ><button data-tab="routines"><i data-icon="plan"></i>Teach Lui</button
+        ><button data-tab="voice"><i data-icon="mic"></i>Voice</button
+        ><button data-tab="models"><i data-icon="link"></i>Connections</button
+        ><button data-tab="history"><i data-icon="clock"></i>Activity</button>
+      </nav>
+      <div class="push"></div>
+      <button data-op="bar"><i data-icon="float"></i>Floating bar</button
+      ><button data-op="main"><i data-icon="settings"></i>Settings</button>
+      <div class="theme">
+        <button data-theme="light">Light</button
+        ><button data-theme="dark">Dark</button
+        ><button data-theme="system">Auto</button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <button data-tab="models" id="model">Local commands</button
+        ><span class="push"></span><span id="hands" hidden>Hands-free</span>
+        <div id="updates">
+          <button
+            id="upgrade"
+            type="button"
+            aria-label="Check for updates"
+            aria-describedby="release"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+              />
+            </svg>
+          </button>
+          <div id="updateCard">
+            <div class="updatePanel">
+              <div class="updateLine">
+                <b id="release" role="status"></b
+                ><span id="updatePercent"></span>
+              </div>
+              <progress
+                id="updateBar"
+                max="100"
+                aria-label="Update download"
+                hidden
+              ></progress>
+              <div id="updateHint"></div>
+              <label
+                ><input id="daily" type="checkbox" /> Check GitHub daily</label
+              >
+            </div>
+          </div>
+        </div>
+        <span id="privacy">Mic off</span
+        ><button data-op="stop" id="stop">■ Stop <kbd>Esc</kbd></button>
+      </header>
+      <section id="home">
+        <div class="center">
+          <img class="avatar" src="../assets/icon.png" alt="Lui" />
+          <div id="wave"></div>
+          <h1 id="state">What can I do for you?</h1>
+          <p id="hint">Type a command or use the microphone.</p>
+          <form>
+            <input
+              id="prompt"
+              placeholder="Ask Lui…"
+              aria-label="Command"
+              maxlength="1500"
+              autocomplete="off"
+            /><button
+              type="button"
+              id="mic"
+              data-op="voice"
+              title="Use microphone"
+            >
+              <i data-icon="mic"></i></button
+            ><button id="send" class="primary" title="Send">
+              <i data-icon="arrow"></i>
+            </button>
+          </form>
+          <div class="examples">
+            <button data-text="Notepad kholo">Open Notepad</button
+            ><button data-text="remind me in 15 minutes to take a break">
+              Set reminder</button
+            ><button data-text="YouTube par AI tutorials search karo">
+              Search YouTube</button
+            ><button type="button" id="teachPrompt">Teach this task</button>
+          </div>
+          <div id="voiceLocal" hidden>
+            <select id="offlineLanguage" aria-label="Offline voice language">
+              <option value="hi">हिन्दी</option>
+              <option value="en">English</option></select
+            ><button id="recordLocal">Offline voice</button
+            ><span role="status" id="micInfo"></span>
+          </div>
+          <button class="wake" data-start data-windows>Enable “Hey Lui”</button>
+        </div>
+        <footer>
+          <span>Floating bar <kbd id="hotkey"></kbd></span
+          ><button data-tab="history" id="latest">View activity</button>
+        </footer>
+      </section>
+      <section id="today" hidden>
+        <h1 id="hello">My day</h1>
+        <p id="nextItem"></p>
+        <div class="stats">
+          <div><b id="openTasks">0</b>Open tasks</div>
+          <div><b id="todayReminders">0</b>Due today</div>
+          <div><b id="weekDone">0</b>Done in 7 days</div>
+        </div>
+        <article>
+          <h3>Last seven days</h3>
+          <div id="chart"></div>
+          <p id="trend"></p>
+          <button data-tab="planner">Open Planner</button>
+        </article>
+        <article>
+          <h3>Morning briefing</h3>
+          <p>
+            Get a daily summary at this local time while Lui is running. Clear
+            the time to switch it off.
+          </p>
+          <div class="tools">
+            <input
+              id="owner"
+              maxlength="48"
+              placeholder="Your name"
+              aria-label="Your name"
+            /><input
+              type="time"
+              id="morning"
+              aria-label="Morning briefing time"
+            /><button id="saveDay">Save</button>
+          </div>
+        </article>
+        <article>
+          <h3>Companion and playback</h3>
+          <button id="buddy">Show companion</button>
+          <div class="tools" data-windows>
+            <button data-key="previous">Previous</button
+            ><button data-key="play">Play / Pause</button
+            ><button data-key="next">Next</button
+            ><button data-key="volumeDown">Volume −</button
+            ><button data-key="volumeUp">Volume +</button
+            ><button data-key="mute">Mute</button>
+          </div>
+        </article>
+        <article>
+          <h3>Google Calendar and WhatsApp</h3>
+          <p>
+            Open a draft in your browser. Review and save or send it there. Your
+            entries will be shared with the selected service.
+          </p>
+          <input
+            id="draftText"
+            maxlength="500"
+            placeholder="Event title or message"
+            aria-label="Event title or message"
+          />
+          <div class="tools">
+            <input
+              id="draftDate"
+              type="datetime-local"
+              aria-label="Event start time"
+            /><button id="calendar">Draft 30 min event</button>
+          </div>
+          <div class="tools">
+            <input
+              id="phone"
+              type="tel"
+              placeholder="+91 …"
+              aria-label="WhatsApp number with country code"
+            /><button id="whatsapp">Draft WhatsApp message</button>
+          </div>
+        </article>
+        <article>
+          <h3>Conversation memory</h3>
+          <label
+            ><input type="checkbox" id="memory" /> Remember AI text
+            conversations</label
+          >
+          <p>
+            Save up to 50 exchanges with OS encryption. Relevant excerpts can go
+            to your selected AI provider with future prompts. Turning this off
+            keeps saved history until you clear it.
+          </p>
+          <div class="tools">
+            <button id="showHistory">View saved conversations</button
+            ><button id="forget">Clear memory</button>
+          </div>
+          <div id="memList"></div>
+        </article>
+      </section>
+      <section id="planner" hidden>
+        <h1>Planner</h1>
+        <p>
+          Saved locally on this device. Keep Lui running for notifications.
+          Missed reminders appear when you reopen it.
+        </p>
+        <form id="planForm">
+          <select id="planKind" aria-label="Item type">
+            <option value="task">Task</option>
+            <option value="note">Note</option>
+            <option value="reminder">Reminder</option>
+          </select>
+          <input
+            id="planText"
+            placeholder="What do you want to remember?"
+            aria-label="Item text"
+            maxlength="500"
+            required
+            autocomplete="off"
+          />
+          <input
+            id="planTime"
+            type="datetime-local"
+            aria-label="Local reminder time"
+            hidden
+          />
+          <div id="repeatFields" hidden>
+            <select id="repeat" aria-label="Repeat">
+              <option value="once">Once</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+            <label><input type="checkbox" id="alarm" />Ring alarm</label>
+          </div>
+          <button class="primary" id="planSave">Add</button>
+        </form>
+        <p>
+          Try typing “note karo buy milk” or “10 minute baad yaad dilana call
+          home” on Home.
+        </p>
+        <input
+          id="planFilter"
+          type="search"
+          placeholder="Search your planner"
+          aria-label="Search planner"
+        />
+        <div id="planList" aria-live="polite"></div>
+      </section>
+      <section id="routines" hidden>
+        <h1>Teach Lui</h1>
+        <p>
+          Show a task once, then ask for it by name on Home. Routines stay on
+          this device.
+        </p>
+        <div class="tools">
+          <input
+            id="goal"
+            maxlength="96"
+            placeholder="Download GSTR-3B"
+            aria-label="Task name"
+          /><button id="matchPlan">Plan locally</button
+          ><button id="aiPlan">Ask Gemini to plan</button>
+        </div>
+        <p id="lessonNote" role="status">
+          Join saved tasks with “then”. Gemini sees only your goal and saved
+          routine names when you ask it to plan.
+        </p>
+        <article id="runCard" hidden>
+          <h3 id="runTitle">Review plan</h3>
+          <ol id="runSteps"></ol>
+          <p id="runNote"></p>
+          <div class="tools">
+            <button class="primary" id="goPlan">Start</button
+            ><button
+              id="armPlan"
+              title="Switch windows and press Ctrl + Alt + R within 45 seconds"
+            >
+              Start from target window (Ctrl + Alt + R)</button
+            ><button id="autoPlan">Run automatically</button
+            ><button id="verified" hidden>I checked this step</button
+            ><button id="stopPlan">Stop</button>
+          </div>
+        </article>
+        <article>
+          <h3>Saved routines</h3>
+          <div id="library"></div>
+        </article>
+        <article>
+          <h3 id="editorTitle">New routine</h3>
+          <input
+            id="lessonName"
+            maxlength="96"
+            placeholder="Routine name"
+            aria-label="Routine name"
+          />
+          <p>
+            Open the target on your primary display. Start teaching, hover over
+            a button, press Ctrl + Alt + L and wait for the chime before
+            clicking it yourself. Press Ctrl + Alt + K to return. No background
+            typing or screenshots are saved.
+          </p>
+          <div class="tools">
+            <button id="teach">Start teaching</button
+            ><button id="teachEnd" hidden>Finish teaching</button
+            ><button id="gstExample">GSTR-3B example</button>
+          </div>
+          <p>
+            Teaching ends automatically after five minutes. If Lui cannot detect
+            a button, add its exact label below. Replace the example steps with
+            your own before saving.
+          </p>
+          <ol id="lessonSteps"></ol>
+          <div class="tools">
+            <select id="stepKind" aria-label="Action">
+              <option value="check">Check for</option>
+              <option value="click">Click</option>
+              <option value="manual">Manual step</option></select
+            ><input
+              id="stepLabel"
+              maxlength="96"
+              placeholder="Exact button name or instruction"
+              aria-label="Step label"
+            /><button id="addStep">Add step</button>
+          </div>
+          <p>
+            Keep passwords, OTPs, account IDs and private values out of all
+            labels. Use manual steps for sign-in, period selection and filing.
+            Add a final check to verify the result.
+          </p>
+          <div class="tools">
+            <button id="saveLesson" class="primary">Save routine</button
+            ><button id="newLesson">New</button>
+          </div>
+        </article>
+      </section>
+      <section id="voice" hidden>
+        <h1>Voice</h1>
+        <p>Wake Lui once, then give follow-up commands.</p>
+        <article id="spaceCard">
+          <label
+            ><input type="checkbox" id="spaceShortcuts" /> Use Space
+            shortcuts</label
+          >
+          <p>
+            Double-tap Space to start or stop Lui. A live voice session shares
+            your mic and screen. Tap once to mute or unmute the mic. Screen
+            sharing continues while muted. Space also reaches the active app.
+          </p>
+        </article>
+        <article data-windows>
+          <h3>Hey Lui</h3>
+          <p>
+            Say “Hey Lui, set a reminder” and wait for Listening. Speak a full
+            reminder in the offline language selected on Home. Wake listening
+            pauses after this command. You can also use Offline voice directly.
+          </p>
+          <p>
+            Windows listens locally in English (US). Say “Hey Lui” or “Hi Lui”.
+            A soft chime means Lui heard you. With AI voice, just talk after the
+            chime; Lui listens for Hey Lui again when the session ends.
+          </p>
+          <select id="mode" aria-label="Wake action">
+            <option value="local">Local commands</option>
+            <option value="live">Start AI voice after wake</option>
+          </select>
+          <p id="modeInfo"></p>
+          <button class="primary" data-start>Enable “Hey Lui”</button>
+        </article>
+        <article data-windows>
+          <h3>Local phrases</h3>
+          <p>
+            Open Chrome · Open calculator · Notepad kholo · Scroll down · Scroll
+            up · Show numbers · Open YouTube · YouTube search (dictate, then
+            Send) · What can you do?
+          </p>
+          <p>
+            “Go to sleep” returns to standby. “Stop” switches the listener off.
+            Local recognition can mishear speech.
+          </p>
+        </article>
+        <article>
+          <label
+            ><input type="checkbox" id="liveReplies" /> Play Gemini Live voice
+            replies</label
+          >
+          <label
+            ><input type="checkbox" id="sound" /> Play a soft chime when Lui
+            starts or stops listening and finishes a quick action</label
+          >
+        </article>
+        <article data-windows>
+          <label
+            ><input type="checkbox" id="speak" /> Speak replies to typed
+            commands</label
+          >
+          <p>
+            Muted while listening. Use the dashboard mic for one English voice
+            draft when no live model is connected.
+          </p>
+          <button data-op="dictate">Dictate once</button>
+          <button data-op="voice-settings">Language &amp; voice</button>
+        </article>
+      </section>
+      <section hidden id="models">
+        <h1>Connections</h1>
+        <article id="telegramCard">
+          <h3>Telegram bot</h3>
+          <p>
+            Use a fresh BotFather token. Pair a private chat to save tasks and
+            reminders while Lui runs. Connecting allows replies and consumes bot
+            updates. Use a dedicated bot.
+          </p>
+          <label
+            >Bot token
+            <input
+              type="password"
+              id="tgToken"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Enter token locally"
+          /></label>
+          <button id="tgConnect" class="primary">Connect and pair</button
+          ><button id="tgPair" hidden>Pair again</button
+          ><button id="tgDisconnect" hidden>Disconnect</button>
+          <p role="status" id="tgStatus"></p>
+          <small
+            >/status · /task Buy milk · /remind in 10 minutes to drink
+            water</small
+          >
+        </article>
+        <article id="desktopCard">
+          <label
+            ><input type="checkbox" id="shareDesktop" /> Share desktop context
+            with AI</label
+          >
+          <p>
+            Include open window titles and up to 30 minutes of Lui actions with
+            supported AI requests. Titles can contain private information.
+            Switching this off clears the local history.
+          </p>
+        </article>
+        <article id="taskControls">
+          <h3>Desktop control</h3>
+          <label
+            ><input type="checkbox" id="routine" /> Hands-free: never ask for
+            approval</label
+          >
+          <p id="routineInfo">
+            Review sensitive actions before they run. Press Esc to stop.
+          </p>
+          <div class="fileRow">
+            <button id="chooseFile">Choose file</button>
+            <button id="showFile" hidden>Show in folder</button>
+            <button id="forgetFile" hidden>Clear</button>
+          </div>
+          <small id="taskFile" role="status"></small>
+        </article>
+        <p>Choose how Lui understands your screen.</p>
+        <article>
+          <small>Current connection</small>
+          <h3 id="provider">Local commands</h3>
+          <p id="detail"></p>
+          <button data-op="ai">Choose model</button>
+          <button id="review" data-op="ask">Approvals</button>
+        </article>
+        <article>
+          <h3>Provider API key</h3>
+          <p>
+            OpenAI, Google Gemini, OpenRouter and more. Paste your key in the
+            secure setup window and select a Live model for streaming.
+          </p>
+          <button class="primary" data-op="key">Add API key</button>
+        </article>
+        <article>
+          <h3>Custom API</h3>
+          <p>
+            Use an OpenAI-compatible vision server with /models and
+            /chat/completions. Lui tests a sample picture first.
+          </p>
+          <button data-op="server">Connect server</button>
+          <button id="copy">Copy Ollama URL</button>
+        </article>
+        <p>
+          AI requests may share the primary display, voice and text with your
+          provider. Check pricing and close sensitive windows first.
+        </p>
+      </section>
+      <section hidden id="history">
+        <h1>Activity</h1>
+        <article id="analyticsCard" hidden>
+          <label
+            ><input
+              type="checkbox"
+              id="analytics"
+              aria-describedby="analyticsInfo"
+            />
+            Share usage with Google Analytics</label
+          >
+          <p id="analyticsInfo">
+            Optional and off by default. Google receives a random identifier,
+            device and network information, version, active time, provider
+            category and feature counts. No commands, recordings, screenshots or
+            keys. Turn this off to stop sharing and clear local analytics data.
+          </p>
+        </article>
+        <p>Recent events on this device. Cleared on exit.</p>
+        <button data-op="demo" id="demo" hidden>Test Freefall offline</button>
+        <button id="clear">Clear</button>
+        <div id="feed" role="log"></div>
+      </section>
+    </main>
+    <dialog>
+      <h2>Enable Hey Lui?</h2>
+      <p id="consent"></p>
+      <p>Stop switches listening off. Closing Lui ends the session.</p>
+      <button id="cancel">Cancel</button>
+      <button class="primary" id="allow">Enable microphone</button>
+    </dialog>
+    <button id="ringing" hidden>Stop alarm</button>
+    <div id="toast" hidden role="status"></div>
+    <script src="jiwa-view.js"></script>
+    <script src="planner-view.js"></script>
+    <script src="voice-activity.js"></script>
+    <script src="assistant-view.js"></script>
+    <script src="telegram-view.js"></script>
+    <script src="lesson-view.js"></script>
+  </body>
+</html>

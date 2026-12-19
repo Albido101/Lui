@@ -1,0 +1,167 @@
+#home .examples {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+#today input:not([type="checkbox"]),
+#offlineLanguage,
+#repeat {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px;
+  max-width: 100%;
+}
+#draftText {
+  width: 100%;
+}
+#today article {
+  display: block;
+}
+#today button,
+#recordLocal {
+  padding: 9px 13px;
+}
+.stats,
+.tools,
+#chart,
+#voiceLocal {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.stats > div {
+  flex: 1;
+  background: var(--rail);
+  border-radius: 14px;
+  padding: 16px;
+  color: var(--muted);
+}
+.stats b {
+  display: block;
+  font-size: 26px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+#chart {
+  align-items: flex-end;
+  flex-wrap: nowrap;
+}
+#chart div {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+#chart i {
+  display: block;
+  margin: 5px auto;
+  width: 70%;
+  max-width: 40px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+#voiceLocal {
+  justify-content: center;
+  margin: 12px 0 0;
+}
+#micInfo {
+  font-size: 12px;
+  color: var(--muted);
+}
+#ringing {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: #981942;
+  color: white;
+  z-index: 5;
+  padding: 14px;
+}
+#memList p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#nextItem {
+  overflow-wrap: anywhere;
+}
+#repeatFields {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.planRow {
+  flex-wrap: wrap;
+}
+.planRow > div {
+  min-width: 160px;
+}
+aside {
+  overflow: auto;
+}
+@media (max-height: 680px) {
+  strong {
+    margin-bottom: 10px;
+  }
+  aside button {
+    padding: 8px;
+  }
+  .center {
+    padding: 8px 0;
+  }
+  .avatar {
+    width: 58px;
+    margin-bottom: 4px;
+  }
+  #home form {
+    margin-top: 10px;
+  }
+  .examples {
+    margin-top: 10px;
+  }
+}
+
+#routines input,
+#routines select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+#routines input {
+  flex: 1 1 170px;
+}
+#routines article {
+  display: block;
+}
+#routines li {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#routines li button {
+  padding: 4px 8px;
+  margin-left: 6px;
+}
+#routines ol {
+  padding-left: 22px;
+}
+#routines .finished {
+  color: var(--good);
+}
+#routines .working {
+  font-weight: 700;
+  color: var(--accent);
+}
+#library span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#lessonNote {
+  color: var(--accent);
+}
