@@ -98,6 +98,8 @@ Try typing **task Prepare demo** or **नोटपैड खोलो** on Home.
 
 Run `npm test` for the unit suite and `npm run smoke` on an interactive Windows desktop for an isolated dashboard test. See the [implementation notes](docs/BUILD.md) for design decisions, Codex contributions, limitations and verification.
 
-### Credits
+## About the developer
 
-Lui is a derivative of [Jiwa](https://github.com/AryaBandhu/jiwa) by Aryabandhu and Yashu Developer, built on work by Saad Kamal and Opensky contributors. The original [MIT notices](LICENSE) are preserved. Offline speech includes [ggml](offline-win/LICENSE) and [Whisper model](offline-win/MODEL-LICENSE) notices.
+**[PABITRA CHAKRABORTY](https://github.com/Albido101)**
+
+I’m developing Lui to make everyday computer tasks easier for people who switch between Hindi, English and Hinglish. My favorite part of the project is Teach Lui. You can show the assistant how you open a report, give that routine a name and use it again tomorrow without writing a script.
